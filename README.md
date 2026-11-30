@@ -87,3 +87,8 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 Re-generate after changing the `.ioc`: open it in CubeMX and press *Generate Code*,
 or headless: `STM32CubeMX -q script.txt` with
 `config load pps_strobelight.ioc` / `project generate` / `exit`.
+
+## Camera sync tool
+
+[`tools/resync_pps`](tools/resync_pps) measures a rolling-shutter camera's clock
+against GPS from video of the strobe (GUI and command line, C++).
