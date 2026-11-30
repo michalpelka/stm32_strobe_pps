@@ -25,8 +25,8 @@ How it works (TIM2, all timing in hardware):
 * No PPS / PPS lost: keeps running on the last measured rate (holdover),
   still marking every 1000th cycle.
 
-Project is generated with STM32CubeMX (`pps_strobelight.ioc`, CMake toolchain,
-FW_F1 V1.8.7). Application code is in `Core/Src/strobe.c`; CubeMX files only
+Project is generated with STM32CubeMX (`stm32_fw/pps_strobelight.ioc`, CMake toolchain,
+FW_F1 V1.8.7). Application code is in `stm32_fw/Core/Src/strobe.c`; CubeMX files only
 contain hooks inside `USER CODE` blocks, so you can re-generate safely.
 
 ## Pinout
@@ -63,7 +63,7 @@ log on|off        print a line on every PPS            (default on)
 ```
 
 
-Settings are RAM-only; change compile-time defaults in `Core/Inc/strobe_config.h`.
+Settings are RAM-only; change compile-time defaults in `stm32_fw/Core/Inc/strobe_config.h`.
 When locked, each PPS log line shows the measured ticks/s, the crystal error
 and the "slack" (ticks between PPS and the end of the stretched last cycle;
 should stay near 36).
@@ -74,6 +74,7 @@ Needs STM32CubeCLT (arm-none-eabi-gcc, ninja, cmake).
 
 ```sh
 export PATH=~/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin:~/st/stm32cubeclt_1.21.0/Ninja/bin:$PATH
+cd stm32_fw
 cmake --preset Release
 cmake --build --preset Release
 
@@ -87,3 +88,8 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 Re-generate after changing the `.ioc`: open it in CubeMX and press *Generate Code*,
 or headless: `STM32CubeMX -q script.txt` with
 `config load pps_strobelight.ioc` / `project generate` / `exit`.
+
+## Camera sync tool
+
+[`tools/resync_pps`](tools/resync_pps) measures a rolling-shutter camera's clock
+against GPS from video of the strobe (GUI and command line, C++).
